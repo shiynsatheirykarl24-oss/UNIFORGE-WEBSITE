@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+.footer {
+  padding: 50px 80px 20px;
+  background: #1a0000;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand img {
+  height: 50px;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  margin: 0 0 20px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-socials a {
+  color: #ff6a00;
+  font-size: 24px;
+}
+
+.footer-col h3 {
+  display: inline-block;
+  margin: 0 0 18px;
+  font-size: 18px;
+  border-bottom: 2px solid #ff6a00;
+}
+
+.footer-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-col li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #b8aaaa;
+}
+
+.footer-col li svg {
+  color: #ff6a00;
+  flex-shrink: 0;
+}
+
+.footer-col a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: #ff6a00;
+}
+
+.touch li {
+  gap: 12px;
+}
+
+.touch li svg {
+  font-size: 16px;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #b8aaaa;
+  text-align: right;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #b8aaaa;
+}
+
+.footer-bottom span {
+  color: #ff6a00;
+}
+
+@media (max-width: 800px) {
+  .footer {
+    padding: 40px 20px 20px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-bottom {
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+}
