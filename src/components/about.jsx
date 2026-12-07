@@ -91,7 +91,9 @@ function About() {
           <button className="btn">See more</button>
         </div>
 
-        <div className="about-image"></div>
+        <div className="about-image">
+          <img className="about-img" src="./assets/css/images/about_section_image1.jpg" alt="" />
+        </div>
       </section>
 
       <section className="contact" id="contact">

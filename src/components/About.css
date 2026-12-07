@@ -82,13 +82,18 @@
   color: #ddd;
 }
 
-.about-image {
+/* .about-image {
   flex: 1;
   min-height: 400px;
   background: #8b6b6e;
   border-radius: 10px;
+} */
+.about-img {
+  height: 400px;
+  width: 450px;
+  border-radius: 10px;
+  object-fit: cover;
 }
-
 /* Contact section */
 .contact {
   display: grid;
