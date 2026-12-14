@@ -1,36 +1,38 @@
 import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
 import logo from "../../assets/css/images/uni black.png";
 
 const LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Products", href: "/products" },
-  { label: "Work", href: "/work" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Home", to: "/" },
+  { label: "Solutions", to: "/solutions" },
+  { label: "Products", to: "/products" },
+  { label: "Work", to: "/work" },
+  { label: "About Us", to: "/about" },
+  { label: "Contact Us", to: "/contact" },
 ];
 
-export default function Navbar({ active = "Home" }) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="nb">
       <div className="nb__inner">
-        <a href="/" className="nb__brand" aria-label="UniForge home">
+        <Link to="/" className="nb__brand" aria-label="UniForge home">
           <img src={logo} alt="UniForge" />
-        </a>
+        </Link>
 
         <nav className={`nb__links ${open ? "is-open" : ""}`}>
           {LINKS.map((l) => (
-            <a
+            <NavLink
               key={l.label}
-              href={l.href}
-              className={l.label === active ? "is-active" : ""}
+              to={l.to}
+              end={l.to === "/"}
+              className={({ isActive }) => (isActive ? "is-active" : "")}
               onClick={() => setOpen(false)}
             >
               {l.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
