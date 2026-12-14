@@ -1,26 +1,50 @@
 import { useState } from "react";
-import logo from "../../assets/css/images/uniforge-removebg-preview.png";
+import "./Navbar.css";
+import logo from "../../assets/css/images/uni black.png";
 
-const links = ["Home", "Solutions", "Products", "Work", "About Us", "Contact Us"];
+const LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Products", href: "/products" },
+  { label: "Work", href: "/work" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+];
 
-export default function Navbar({ active }) {
+export default function Navbar({ active = "Home" }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="navbar">
-      <img src={logo} alt="UniForge" className="logo" />
+    <header className="nb">
+      <div className="nb__inner">
+        <a href="/" className="nb__brand" aria-label="UniForge home">
+          <img src={logo} alt="UniForge" />
+        </a>
 
-      <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu">
-        ☰
-      </button>
+        <nav className={`nb__links ${open ? "is-open" : ""}`}>
+          {LINKS.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              className={l.label === active ? "is-active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
 
-      <nav className={open ? "nav-links open" : "nav-links"}>
-        {links.map((link) => (
-          <a key={link} href="#" className={link === active ? "active" : ""}>
-            {link}
-          </a>
-        ))}
-      </nav>
+        <button
+          className="nb__burger"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
     </header>
   );
 }

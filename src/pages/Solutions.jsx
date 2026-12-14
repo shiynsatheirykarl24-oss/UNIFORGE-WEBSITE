@@ -1,10 +1,8 @@
-import { useRef } from "react";
-import Navbar from "../components/Navbar.jsx";
-import SolutionCard from "../components/SolutionCard.jsx";
-import Footer from "../components/Footer.jsx";
-import "../styles/solutions.css";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import "./Solutions.css";
 
-const solutions = [
+const SOLUTIONS = [
   {
     icon: "💻",
     title: "Business Systems",
@@ -25,40 +23,33 @@ const solutions = [
     title: "Digital Marketing",
     text: "Build your brand, reach your audience and increase your impact.",
   },
-  {
-    icon: "🔗",
-    title: "Automation & Integration",
-    text: "Connect your tools and automate repetitive tasks to save time.",
-  },
 ];
 
 export default function Solutions() {
-  const track = useRef(null);
-
-  const scroll = (direction) => {
-    track.current.scrollBy({ left: direction * 260, behavior: "smooth" });
-  };
-
   return (
     <>
       <Navbar active="Solutions" />
 
-      <main className="solutions">
-        <h1>OUR SOLUTIONS</h1>
-        <p className="subtitle">
-          Innovative solutions designed to help you work smarter,
-          grow faster and achieve more.
-        </p>
+      <main className="sol">
+        <section className="sol__head">
+          <h1>OUR SOLUTIONS</h1>
+          <span className="sol__bar" />
+          <p>
+            Innovation solutions designed to help you work smarter, grow faster
+            and achieve more.
+          </p>
+        </section>
 
-        <div className="carousel">
-          <button className="arrow" onClick={() => scroll(-1)} aria-label="Previous">‹</button>
-          <div className="track" ref={track}>
-            {solutions.map((item) => (
-              <SolutionCard key={item.title} {...item} />
-            ))}
-          </div>
-          <button className="arrow" onClick={() => scroll(1)} aria-label="Next">›</button>
-        </div>
+        <section className="sol__grid">
+          {SOLUTIONS.map((s) => (
+            <article className="sol__card" key={s.title}>
+              <div className="sol__icon">{s.icon}</div>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <a href="/contact">Learn more →</a>
+            </article>
+          ))}
+        </section>
       </main>
 
       <Footer />

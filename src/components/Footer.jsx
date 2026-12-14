@@ -1,7 +1,17 @@
+import "./Footer.css";
+// Adjust this path to wherever your logo really lives in the repo.
 import logo from "../../assets/css/images/uniforge-removebg-preview.png";
 
-const quickLinks = ["Home", "Solution", "Product", "Work", "About Us", "Contact Us"];
-const services = [
+const QUICK = [
+  ["Home", "/"],
+  ["Solution", "/solutions"],
+  ["Product", "/products"],
+  ["Work", "/work"],
+  ["About Us", "/about"],
+  ["Contact Us", "/contact"],
+];
+
+const SERVICES = [
   "Custom Software",
   "Websites & Web App",
   "Mobile Apps",
@@ -9,52 +19,64 @@ const services = [
   "Automation & Integration",
 ];
 
-function List({ title, items }) {
-  return (
-    <div>
-      <h4>{title}</h4>
-      <ul>
-        {items.map((item) => (
-          <li key={item}><a href="#">› {item}</a></li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+// Swap these dots for real icons (react-icons, etc.) and real links.
+const SOCIALS = ["Instagram", "LinkedIn", "Facebook", "WhatsApp"];
+const CONTACTS = ["Phone", "Email", "Location"];
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-grid">
-        <div>
-          <img src={logo} alt="UniForge" className="logo" />
-          <p className="tagline">From Thought To Tool.</p>
+    <footer className="ft">
+      <div className="ft__grid">
+        <div className="ft__about">
+          <img src={logo} alt="UniForge" />
           <p>
-            UniForge provides innovative technology and digital solutions that help
-            businesses build, grow and succeed in the digital world.
+            UniForge provides innovative technology and digital solutions that
+            help businesses build, grow and succeed in the digital world.
           </p>
-          <div className="socials">
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="LinkedIn">in</a>
-            <a href="#" aria-label="Facebook">f</a>
-            <a href="#" aria-label="WhatsApp">WA</a>
+          <div className="ft__socials">
+            {SOCIALS.map((s) => (
+              <a key={s} href="#" aria-label={s} className="ft__dot" />
+            ))}
           </div>
         </div>
 
-        <List title="Quick Link" items={quickLinks} />
-        <List title="Our Services" items={services} />
+        <div>
+          <h4>Quick Link</h4>
+          <ul>
+            {QUICK.map(([label, href]) => (
+              <li key={label}>
+                <a href={href}><span>&rsaquo;</span> {label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4>Our Services</h4>
+          <ul>
+            {SERVICES.map((s) => (
+              <li key={s}>
+                <a href="/solutions"><span>&rsaquo;</span> {s}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div>
           <h4>Get In Touch</h4>
-          <ul>
-            <li>📞 Your phone number</li>
-            <li>✉️ Your email</li>
-            <li>📍 Your location</li>
+          <ul className="ft__contact">
+            {CONTACTS.map((c) => (
+              <li key={c}>
+                <a href="#" aria-label={c} className="ft__dot" />
+              </li>
+            ))}
           </ul>
         </div>
       </div>
 
-      <p className="copyright">2026 All Rights Reserved: <span>UniForge</span></p>
+      <div className="ft__bar">
+        2026 All Right Reserved: <strong>Uniforge</strong>
+      </div>
     </footer>
   );
 }
