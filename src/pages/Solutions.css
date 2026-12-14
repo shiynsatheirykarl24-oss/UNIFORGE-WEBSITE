@@ -1,0 +1,31 @@
+.sol { background: #fff; padding: 72px 24px 96px; }
+
+.sol__head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.sol__head h1 { margin: 0; font-size: 36px; letter-spacing: 0.02em; color: #111; }
+.sol__bar { display: block; width: 56px; height: 3px; background: #ff5a00; margin: 12px auto 20px; }
+.sol__head p { color: #444; font-size: 17px; line-height: 1.7; margin: 0; }
+
+.sol__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.sol__card {
+  background: #f6f2ee;
+  border: 1.5px solid #ff5a00;
+  border-radius: 14px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sol__card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(255, 90, 0, 0.18); }
+.sol__icon { font-size: 34px; }
+.sol__card h3 { margin: 0; font-size: 19px; color: #111; }
+.sol__card p { margin: 0; color: #555; line-height: 1.6; font-size: 15px; flex: 1; }
+.sol__card a { color: #ff5a00; font-weight: 700; text-decoration: none; font-size: 14px; }
+.sol__card a:hover { text-decoration: underline; }
