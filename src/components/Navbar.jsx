@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../../assets/css/images/uni black.png";
-
+import logo from "../assets/css/images/uni black.png";
 const LINKS = [
   { label: "Home", to: "/" },
   { label: "Solutions", to: "/solutions" },

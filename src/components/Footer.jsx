@@ -1,7 +1,6 @@
 import "./Footer.css";
 // Adjust this path to wherever your logo really lives in the repo.
-import logo from "../../assets/css/images/uniforge-removebg-preview.png";
-
+import logo from "../assets/css/images/uniforge-removebg-preview.png";
 const QUICK = [
   ["Home", "/"],
   ["Solution", "/solutions"],
