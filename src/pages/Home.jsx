@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/Home.css";
 import heroImage from "../assets/css/images/hero_section_image.png";
+import heroDots from "../assets/css/images/hero_section_image2.png";
 import teamImage from "../assets/css/images/about_section_image1.jpg";
 import shelfImage from "../assets/css/images/product_section_image1.png";
 import boloImage from "../assets/css/images/product_section.png";
@@ -35,10 +36,11 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-container home-hero-inner">
           <div className="home-hero-copy">
+            <img className="home-hero-dots" src={heroDots} alt="" aria-hidden="true" />
             <p className="home-eyebrow">Welcome to</p>
             <h1>UniForge<span>.</span></h1>
             <p>A software developers company concentrated in innovating. Discover the future of tech.</p>
-            <small>Your imagine, we build.</small>
+            <small>From Thought To Tool</small>
             <a className="home-button" href="#home-contact">Get in Touch</a>
           </div>
           <div className="home-hero-art">
@@ -132,7 +134,7 @@ export default function Home() {
             <div className="home-contact-details">
               <a href="tel:+2340000000000"><span>☎</span><b>Call Us</b><small>Let’s talk about your idea</small></a>
               <a href="mailto:hello@uniforge.com"><span>✉</span><b>Email</b><small>hello@uniforge.com</small></a>
-              <div><span>⌖</span><b>Our Location</b><small>Nigeria</small></div>
+              <div><span>⌖</span><b>Our Location</b><small>Cameroon</small></div>
             </div>
             <div className="home-follow"><b>Follow Us</b>{["in", "◎", "f", "✆"].map((social) => <a href="#home-contact" key={social} aria-label={`Follow us ${social}`}>{social}</a>)}</div>
           </div>

@@ -19,11 +19,13 @@
 .home-eyebrow { color: var(--home-orange) !important; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
 .home-hero { background: #e5e5e5; overflow: hidden; }
 .home-hero-inner { min-height: 390px; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 38px; padding-top: 40px; padding-bottom: 40px; }
-.home-hero-copy { max-width: 410px; }
+.home-hero-copy { position: relative; max-width: 410px; }
+.home-hero-dots { position: absolute; z-index: 0; top: -125px; left: -72px; width: 280px; height: 153px; object-fit: cover; animation: home-dots-fade 3s ease-in-out infinite; }
+@keyframes home-dots-fade { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 .home-hero-copy h1 { font-size: clamp(44px, 6.2vw, 76px); font-weight: 850; letter-spacing: -3px; margin: 0 0 14px; }
 .home-hero-copy h1 span { color: var(--home-orange); }
 .home-hero-copy > p:not(.home-eyebrow) { max-width: 350px; margin-bottom: 2px; font-size: 16px; }
-.home-hero-copy small { display: block; color: #777; font-size: 12px; margin-bottom: 22px; }
+.home-hero-copy small { display: block; color: var(--home-orange); font-size: 12px; font-style: italic; letter-spacing: .12em; margin-bottom: 22px; }
 .home-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 20px; border: 0; border-radius: 7px; background: var(--home-orange); color: white; font: inherit; font-size: 13px; font-weight: 750; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
 .home-button:hover { background: #e05e00; transform: translateY(-1px); }
 .home-hero-art { position: relative; display: grid; place-items: center; min-height: 330px; }
@@ -126,6 +128,7 @@
   .home-section { padding: 45px 0; }
   .home-hero-inner { grid-template-columns: 1fr; gap: 5px; padding-top: 42px; padding-bottom: 24px; }
   .home-hero-copy { max-width: none; }
+  .home-hero-dots { top: -92px; left: 0; right: auto; width: 200px; height: 109px; }
   .home-hero-copy h1 { font-size: 52px; }
   .home-hero-copy > p:not(.home-eyebrow) { font-size: 14px; }
   .home-hero-art { min-height: 235px; }
